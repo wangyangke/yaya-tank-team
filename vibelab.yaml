@@ -12,7 +12,7 @@ version:
   name: "0.1.0"
   notes: "芽芽坦克队 0.1.0：三路线棋盘塔防，换道、双舱切换、藤蔓布防与两波敌虫，支持暂停与重玩。"
 build:
-  repo_url: ""
+  repo_url: "https://github.com/wangyangke/yaya-tank-team"
   repo_visibility: "public"
   tech_stack: android_spatial
   ai_tool: "Codex CLI"

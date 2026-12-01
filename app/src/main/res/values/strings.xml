@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">芽芽坦克队</string>
+    <style name="Theme.YayaGarden" parent="android:Theme.Translucent.NoTitleBar.Fullscreen" />
+</resources>

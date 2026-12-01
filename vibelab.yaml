@@ -1,0 +1,21 @@
+app:
+  name: "芽芽坦克队"
+  slogan: "立体棋盘园艺塔防，点选换道、切换舱位、藤蔓布防"
+  description: "【PICO Space Program 参赛作品】《芽芽坦克队》是一局可离线游玩的原生空间棋盘塔防。玩家点选立体发车牌指挥园艺小坦克换道，在豆芽舱（快速驱赶普通虫）与薄荷舱（减速硬壳虫）之间切换，用有限水滴栽种藤蔓争取换道时间。两条波次包含跳跳虫与背壳虫，守住通往小温室的三条路；两波后仍保有幼苗即通关，幼苗耗尽则本局结束。支持手动与后台自动暂停、结果重玩，棋盘加载异常提供重试反馈。"
+  tags: ["策略解谜"]
+  category: game
+  icon: vibelab-assets/icon.png
+  landscape: vibelab-assets/landscape.png
+  detail_images: [vibelab-assets/detail-1.png]
+  videos: []
+version:
+  name: "0.1.0"
+  notes: "芽芽坦克队 0.1.0：三路线棋盘塔防，换道、双舱切换、藤蔓布防与两波敌虫，支持暂停与重玩。"
+build:
+  repo_url: ""
+  repo_visibility: "public"
+  tech_stack: android_spatial
+  ai_tool: ""
+  ai_model: ""
+  features: [hand_tracking]
+  teammates: []

@@ -1,0 +1,153 @@
+{
+  "scene": {
+    "widthM": 0.7,
+    "lengthM": 0.43,
+    "pitchDeg": 24,
+    "laneXM": [
+      -0.215,
+      0.0,
+      0.215
+    ],
+    "portalZM": -0.176,
+    "goalZM": 0.151,
+    "driveZM": 0.081,
+    "signZM": 0.182,
+    "webAspect": 1.74,
+    "webYawDeg": -11,
+    "webPitchDeg": 39,
+    "greenhouseZM": 0.229
+  },
+  "rules": {
+    "tickMs": 100,
+    "startingSprouts": 3,
+    "startingWater": 3,
+    "waterCap": 6,
+    "waterEvery": 55,
+    "switchCooldown": 12,
+    "vineCost": 3,
+    "vineDuration": 85,
+    "vineFrom": 620,
+    "vineTo": 865,
+    "vineSlowPercent": 44,
+    "mintSlowPercent": 48,
+    "goal": 1000,
+    "waveGap": 18,
+    "shotVisibleTicks": 5,
+    "modules": {
+      "seed": {
+        "damage": 2,
+        "interval": 7,
+        "slow": 0
+      },
+      "mint": {
+        "damage": 1,
+        "interval": 8,
+        "slow": 14
+      }
+    },
+    "enemies": {
+      "jumper": {
+        "life": 4,
+        "speed": 15
+      },
+      "shell": {
+        "life": 8,
+        "speed": 11
+      }
+    },
+    "waves": [
+      [
+        [
+          12,
+          1,
+          "jumper"
+        ],
+        [
+          31,
+          1,
+          "jumper"
+        ],
+        [
+          53,
+          0,
+          "jumper"
+        ],
+        [
+          78,
+          2,
+          "jumper"
+        ]
+      ],
+      [
+        [
+          8,
+          0,
+          "shell"
+        ],
+        [
+          17,
+          2,
+          "jumper"
+        ],
+        [
+          33,
+          1,
+          "jumper"
+        ],
+        [
+          45,
+          2,
+          "shell"
+        ],
+        [
+          63,
+          0,
+          "jumper"
+        ],
+        [
+          79,
+          1,
+          "shell"
+        ]
+      ]
+    ]
+  },
+  "labels": {
+    "title": "芽芽坦克队",
+    "start": "开始守卫",
+    "pause": "暂停",
+    "resume": "继续守卫",
+    "replay": "再玩一次",
+    "retry": "重试棋盘",
+    "seed": "豆芽舱",
+    "mint": "薄荷舱",
+    "plant": "栽藤蔓",
+    "cancelPlant": "取消种植",
+    "wave": "波次",
+    "sprouts": "幼苗",
+    "water": "水滴",
+    "modules": "植物模块",
+    "lanes": "发车路线",
+    "left": "左路",
+    "center": "中路",
+    "right": "右路"
+  },
+  "messages": {
+    "ready": "点亮发车牌，指挥坦克守住三条苗圃小路。",
+    "running": "点发车牌换道。藤蔓能拖慢另一条路上的敌虫。",
+    "paused": "苗圃暂停中。准备好就继续。",
+    "won": "苗圃守住了！救下 {sprouts} 株幼苗。",
+    "lost": "幼苗都被搬走了。再试一次，把藤蔓留给侧路。",
+    "loading": "正在搭建苗圃棋盘…",
+    "error": "棋盘暂时无法加载。点重试棋盘继续。",
+    "chooseLane": "点一条路线栽下藤蔓。",
+    "lowWater": "水滴还差一点。等水滴补上再种。",
+    "vineExists": "这条路已经有藤蔓了。",
+    "planted": "{lane}的藤蔓已种好。",
+    "switching": "坦克正在换道，稍等一下。",
+    "laneChanged": "坦克驶向{lane}。",
+    "moduleChanged": "已装上{module}。",
+    "nextWave": "下一波来了。留意两侧的小路。",
+    "sproutLost": "有一只虫到了温室，剩 {sprouts} 株幼苗。"
+  }
+}

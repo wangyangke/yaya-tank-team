@@ -1,0 +1,1063 @@
+{
+  "schemaVersion": "1.0",
+  "metadata": {
+    "projectName": "芽芽坦克队",
+    "sourceMode": "intent_only",
+    "revision": 3
+  },
+  "experience": {
+    "subject": "桌面园艺玩具防守",
+    "user": "能读短句的玩家和陪同试玩者",
+    "context": "单人坐姿，离线玩一局",
+    "singleJob": "用一辆换道坦克和藤蔓守住温室",
+    "space": "shared",
+    "form": "volumetric",
+    "signature": "点选发车牌，坦克穿过立体横道"
+  },
+  "theme": {
+    "scheme": "vibrant",
+    "colorScheme": {
+      "fillPrimary": {
+        "source": "vibrant",
+        "role": "fillPrimary"
+      },
+      "fillSecondary": {
+        "source": "vibrant",
+        "role": "fillSecondary"
+      },
+      "fillTertiary": {
+        "source": "vibrant",
+        "role": "fillTertiary"
+      },
+      "fillLight": {
+        "source": "vibrant",
+        "role": "fillLight"
+      },
+      "labelPrimaryLight": {
+        "source": "vibrant",
+        "role": "labelPrimaryLight"
+      },
+      "labelPrimary": {
+        "source": "vibrant",
+        "role": "labelPrimary"
+      },
+      "labelSecondary": {
+        "source": "vibrant",
+        "role": "labelSecondary"
+      },
+      "labelTertiary": {
+        "source": "vibrant",
+        "role": "labelTertiary"
+      },
+      "labelQuaternary": {
+        "source": "vibrant",
+        "role": "labelQuaternary"
+      },
+      "lightenHover": {
+        "source": "vibrant",
+        "role": "lightenHover"
+      },
+      "lightenPressed": {
+        "source": "vibrant",
+        "role": "lightenPressed"
+      },
+      "error": {
+        "source": "vibrant",
+        "role": "error"
+      },
+      "alert": {
+        "source": "vibrant",
+        "role": "alert"
+      },
+      "passable": {
+        "source": "vibrant",
+        "role": "passable"
+      },
+      "interaction": {
+        "source": "vibrant",
+        "role": "interaction"
+      },
+      "dividerLine": {
+        "source": "vibrant",
+        "role": "dividerLine"
+      }
+    },
+    "brandColors": {
+      "terracotta": "#A95739",
+      "rim": "#F5D7A3",
+      "board": "#DED09C",
+      "divider": "#698767",
+      "sage": "#A4BE8B",
+      "gold": "#E8C981",
+      "aqua": "#A3D0C7",
+      "cream": "#FFF1D1",
+      "ink": "#301F24",
+      "track": "#49434B",
+      "tank": "#417762",
+      "tankTop": "#7BB79B",
+      "leaf": "#71AD60",
+      "leafDark": "#3D7652",
+      "mintBlue": "#8FCAD6",
+      "jumper": "#D08745",
+      "shell": "#7A729F",
+      "shellDark": "#565078",
+      "white": "#FFF1D9",
+      "glass": "#B4DCD4",
+      "greenhouse": "#6A9E90",
+      "active": "#FFDB76"
+    },
+    "typography": {
+      "title": {
+        "family": "Rethink Sans",
+        "sizeDp": 34,
+        "lineHeightDp": 42,
+        "weight": 700
+      },
+      "status": {
+        "family": "Rethink Sans",
+        "sizeDp": 17,
+        "lineHeightDp": 26,
+        "weight": 700
+      },
+      "notice": {
+        "family": "Rethink Sans",
+        "sizeDp": 20,
+        "lineHeightDp": 29,
+        "weight": 600
+      },
+      "caption": {
+        "family": "Rethink Sans",
+        "sizeDp": 14,
+        "lineHeightDp": 20,
+        "weight": 600
+      }
+    },
+    "spacing": {
+      "small": 8,
+      "regular": 16,
+      "medium": 24,
+      "large": 32
+    }
+  },
+  "surfaces": [
+    {
+      "id": "garden",
+      "type": "volumetric",
+      "rootNodeId": "root",
+      "defaultSize": {
+        "width": 1000,
+        "height": 880,
+        "depth": 640,
+        "unit": "dp"
+      },
+      "minSize": {
+        "width": 760,
+        "height": 700,
+        "depth": 640,
+        "unit": "dp"
+      },
+      "maxSize": {
+        "width": 1000,
+        "height": 880,
+        "depth": 640,
+        "unit": "dp"
+      },
+      "placement": {
+        "posture": "seated",
+        "nativeResize": "fixed",
+        "position": "front"
+      }
+    }
+  ],
+  "initialStateId": "ready",
+  "states": [
+    {
+      "id": "ready",
+      "surfaceRoots": {
+        "garden": "root"
+      }
+    },
+    {
+      "id": "running",
+      "surfaceRoots": {
+        "garden": "root"
+      }
+    },
+    {
+      "id": "paused",
+      "surfaceRoots": {
+        "garden": "root"
+      }
+    },
+    {
+      "id": "won",
+      "surfaceRoots": {
+        "garden": "root"
+      }
+    },
+    {
+      "id": "lost",
+      "surfaceRoots": {
+        "garden": "root"
+      }
+    },
+    {
+      "id": "loading",
+      "surfaceRoots": {
+        "garden": "root"
+      }
+    },
+    {
+      "id": "error",
+      "surfaceRoots": {
+        "garden": "root"
+      }
+    }
+  ],
+  "transitions": [
+    {
+      "id": "do-start",
+      "from": "ready",
+      "to": "running",
+      "trigger": {
+        "nodeId": "start",
+        "event": "click-action"
+      }
+    },
+    {
+      "id": "do-pause",
+      "from": "running",
+      "to": "paused",
+      "trigger": {
+        "nodeId": "pause",
+        "event": "click-action"
+      }
+    },
+    {
+      "id": "do-resume",
+      "from": "paused",
+      "to": "running",
+      "trigger": {
+        "nodeId": "resume",
+        "event": "click-action"
+      }
+    },
+    {
+      "id": "do-win",
+      "from": "running",
+      "to": "won",
+      "trigger": {
+        "nodeId": "garden-board",
+        "event": "finish-win"
+      }
+    },
+    {
+      "id": "do-loss",
+      "from": "running",
+      "to": "lost",
+      "trigger": {
+        "nodeId": "garden-board",
+        "event": "finish-loss"
+      }
+    },
+    {
+      "id": "restart-win",
+      "from": "won",
+      "to": "running",
+      "trigger": {
+        "nodeId": "replay-win",
+        "event": "click-action"
+      }
+    },
+    {
+      "id": "restart-loss",
+      "from": "lost",
+      "to": "running",
+      "trigger": {
+        "nodeId": "replay-loss",
+        "event": "click-action"
+      }
+    },
+    {
+      "id": "do-retry",
+      "from": "error",
+      "to": "loading",
+      "trigger": {
+        "nodeId": "retry",
+        "event": "click-action"
+      }
+    },
+    {
+      "id": "scene-ready",
+      "from": "loading",
+      "to": "ready",
+      "trigger": {
+        "nodeId": "garden-board",
+        "event": "ready"
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "do-start",
+      "type": "transition",
+      "purpose": "切换游戏阶段",
+      "transitionId": "do-start"
+    },
+    {
+      "id": "do-pause",
+      "type": "transition",
+      "purpose": "切换游戏阶段",
+      "transitionId": "do-pause"
+    },
+    {
+      "id": "do-resume",
+      "type": "transition",
+      "purpose": "切换游戏阶段",
+      "transitionId": "do-resume"
+    },
+    {
+      "id": "do-win",
+      "type": "transition",
+      "purpose": "切换游戏阶段",
+      "transitionId": "do-win"
+    },
+    {
+      "id": "do-loss",
+      "type": "transition",
+      "purpose": "切换游戏阶段",
+      "transitionId": "do-loss"
+    },
+    {
+      "id": "restart-win",
+      "type": "transition",
+      "purpose": "切换游戏阶段",
+      "transitionId": "restart-win"
+    },
+    {
+      "id": "restart-loss",
+      "type": "transition",
+      "purpose": "切换游戏阶段",
+      "transitionId": "restart-loss"
+    },
+    {
+      "id": "do-retry",
+      "type": "transition",
+      "purpose": "切换游戏阶段",
+      "transitionId": "do-retry"
+    },
+    {
+      "id": "scene-ready",
+      "type": "transition",
+      "purpose": "切换游戏阶段",
+      "transitionId": "scene-ready"
+    },
+    {
+      "id": "choose-lane",
+      "type": "custom",
+      "purpose": "操作苗圃棋盘",
+      "payload": {}
+    },
+    {
+      "id": "choose-left",
+      "type": "custom",
+      "purpose": "操作苗圃棋盘",
+      "payload": {
+        "lane": 0
+      }
+    },
+    {
+      "id": "choose-center",
+      "type": "custom",
+      "purpose": "操作苗圃棋盘",
+      "payload": {
+        "lane": 1
+      }
+    },
+    {
+      "id": "choose-right",
+      "type": "custom",
+      "purpose": "操作苗圃棋盘",
+      "payload": {
+        "lane": 2
+      }
+    },
+    {
+      "id": "equip-seed",
+      "type": "custom",
+      "purpose": "操作苗圃棋盘",
+      "payload": {
+        "module": "seed"
+      }
+    },
+    {
+      "id": "equip-mint",
+      "type": "custom",
+      "purpose": "操作苗圃棋盘",
+      "payload": {
+        "module": "mint"
+      }
+    },
+    {
+      "id": "toggle-plant",
+      "type": "custom",
+      "purpose": "操作苗圃棋盘",
+      "payload": {}
+    }
+  ],
+  "dataCases": {
+    "normal": {
+      "state": "ready"
+    },
+    "fallback": {
+      "state": "loading"
+    },
+    "error": {
+      "state": "error"
+    }
+  },
+  "nodes": [
+    {
+      "id": "root",
+      "kind": "layout",
+      "children": [
+        "header",
+        "garden-board",
+        "footer"
+      ],
+      "layout": {
+        "mode": "column",
+        "gapDp": 16,
+        "paddingDp": 32
+      }
+    },
+    {
+      "id": "header",
+      "kind": "layout",
+      "children": [
+        "title",
+        "score",
+        "pause"
+      ],
+      "layout": {
+        "mode": "row",
+        "gapDp": 24,
+        "align": "center",
+        "justify": "space-between"
+      }
+    },
+    {
+      "id": "title",
+      "kind": "text",
+      "content": "芽芽坦克队",
+      "textStyle": {
+        "typography": "title",
+        "color": "ink"
+      }
+    },
+    {
+      "id": "score",
+      "kind": "layout",
+      "children": [
+        "wave",
+        "sprouts",
+        "water"
+      ],
+      "layout": {
+        "mode": "row",
+        "gapDp": 24,
+        "align": "center"
+      }
+    },
+    {
+      "id": "wave",
+      "kind": "text",
+      "content": "波次",
+      "textStyle": {
+        "typography": "status",
+        "color": "ink"
+      },
+      "bindings": {
+        "text": "wave"
+      }
+    },
+    {
+      "id": "sprouts",
+      "kind": "text",
+      "content": "幼苗",
+      "textStyle": {
+        "typography": "status",
+        "color": "ink"
+      },
+      "bindings": {
+        "text": "sprouts"
+      }
+    },
+    {
+      "id": "water",
+      "kind": "text",
+      "content": "水滴",
+      "textStyle": {
+        "typography": "status",
+        "color": "ink"
+      },
+      "bindings": {
+        "text": "water"
+      }
+    },
+    {
+      "id": "pause",
+      "kind": "spatialui",
+      "component": "sui-button",
+      "props": {
+        "size": "regular",
+        "text": "暂停",
+        "selected-container-color": "active",
+        "selected-content-color": "ink"
+      },
+      "events": {
+        "click-action": "do-pause"
+      },
+      "visibleInStates": [
+        "running"
+      ]
+    },
+    {
+      "id": "garden-board",
+      "kind": "domain_visual",
+      "rendererKey": "garden-diorama",
+      "purpose": "展示倾斜三维苗圃与三个可点选发车牌",
+      "accessibilityLabel": "苗圃棋盘。发车牌也可用发车路线按钮操作。",
+      "props": {
+        "scene": {
+          "widthM": 0.7,
+          "lengthM": 0.43,
+          "pitchDeg": 24,
+          "laneXM": [
+            -0.215,
+            0.0,
+            0.215
+          ],
+          "portalZM": -0.176,
+          "goalZM": 0.151,
+          "driveZM": 0.081,
+          "signZM": 0.182,
+          "webAspect": 1.74,
+          "webYawDeg": -11,
+          "webPitchDeg": 39,
+          "greenhouseZM": 0.229
+        },
+        "rules": {
+          "tickMs": 100,
+          "startingSprouts": 3,
+          "startingWater": 3,
+          "waterCap": 6,
+          "waterEvery": 55,
+          "switchCooldown": 12,
+          "vineCost": 3,
+          "vineDuration": 85,
+          "vineFrom": 620,
+          "vineTo": 865,
+          "vineSlowPercent": 44,
+          "mintSlowPercent": 48,
+          "goal": 1000,
+          "waveGap": 18,
+          "shotVisibleTicks": 5,
+          "modules": {
+            "seed": {
+              "damage": 2,
+              "interval": 7,
+              "slow": 0
+            },
+            "mint": {
+              "damage": 1,
+              "interval": 8,
+              "slow": 14
+            }
+          },
+          "enemies": {
+            "jumper": {
+              "life": 4,
+              "speed": 15
+            },
+            "shell": {
+              "life": 8,
+              "speed": 11
+            }
+          },
+          "waves": [
+            [
+              [
+                12,
+                1,
+                "jumper"
+              ],
+              [
+                31,
+                1,
+                "jumper"
+              ],
+              [
+                53,
+                0,
+                "jumper"
+              ],
+              [
+                78,
+                2,
+                "jumper"
+              ]
+            ],
+            [
+              [
+                8,
+                0,
+                "shell"
+              ],
+              [
+                17,
+                2,
+                "jumper"
+              ],
+              [
+                33,
+                1,
+                "jumper"
+              ],
+              [
+                45,
+                2,
+                "shell"
+              ],
+              [
+                63,
+                0,
+                "jumper"
+              ],
+              [
+                79,
+                1,
+                "shell"
+              ]
+            ]
+          ]
+        },
+        "labels": {
+          "title": "芽芽坦克队",
+          "start": "开始守卫",
+          "pause": "暂停",
+          "resume": "继续守卫",
+          "replay": "再玩一次",
+          "retry": "重试棋盘",
+          "seed": "豆芽舱",
+          "mint": "薄荷舱",
+          "plant": "栽藤蔓",
+          "cancelPlant": "取消种植",
+          "wave": "波次",
+          "sprouts": "幼苗",
+          "water": "水滴",
+          "modules": "植物模块",
+          "lanes": "发车路线",
+          "left": "左路",
+          "center": "中路",
+          "right": "右路"
+        },
+        "messages": {
+          "ready": "点亮发车牌，指挥坦克守住三条苗圃小路。",
+          "running": "点发车牌换道。藤蔓能拖慢另一条路上的敌虫。",
+          "paused": "苗圃暂停中。准备好就继续。",
+          "won": "苗圃守住了！救下 {sprouts} 株幼苗。",
+          "lost": "幼苗都被搬走了。再试一次，把藤蔓留给侧路。",
+          "loading": "正在搭建苗圃棋盘…",
+          "error": "棋盘暂时无法加载。点重试棋盘继续。",
+          "chooseLane": "点一条路线栽下藤蔓。",
+          "lowWater": "水滴还差一点。等水滴补上再种。",
+          "vineExists": "这条路已经有藤蔓了。",
+          "planted": "{lane}的藤蔓已种好。",
+          "switching": "坦克正在换道，稍等一下。",
+          "laneChanged": "坦克驶向{lane}。",
+          "moduleChanged": "已装上{module}。",
+          "nextWave": "下一波来了。留意两侧的小路。",
+          "sproutLost": "有一只虫到了温室，剩 {sprouts} 株幼苗。"
+        }
+      },
+      "parts": {
+        "tray": {
+          "appearance": {
+            "fill": "board"
+          }
+        },
+        "sign": {
+          "appearance": {
+            "fill": "cream"
+          },
+          "states": {
+            "selected": {
+              "fill": "active"
+            }
+          }
+        }
+      },
+      "events": {
+        "pick-lane": "choose-lane",
+        "finish-win": "do-win",
+        "finish-loss": "do-loss",
+        "ready": "scene-ready"
+      }
+    },
+    {
+      "id": "footer",
+      "kind": "layout",
+      "children": [
+        "notice",
+        "command-area",
+        "start",
+        "resume",
+        "replay-win",
+        "replay-loss",
+        "retry"
+      ],
+      "layout": {
+        "mode": "column",
+        "gapDp": 16,
+        "align": "center"
+      }
+    },
+    {
+      "id": "notice",
+      "kind": "text",
+      "content": "点亮发车牌，指挥坦克守住三条苗圃小路。",
+      "textStyle": {
+        "typography": "notice",
+        "color": "ink"
+      },
+      "bindings": {
+        "text": "notice"
+      }
+    },
+    {
+      "id": "command-area",
+      "kind": "layout",
+      "children": [
+        "route-group",
+        "module-group"
+      ],
+      "layout": {
+        "mode": "row",
+        "gapDp": 24,
+        "align": "start",
+        "justify": "space-between"
+      },
+      "visibleInStates": [
+        "running"
+      ]
+    },
+    {
+      "id": "route-group",
+      "kind": "layout",
+      "children": [
+        "route-label",
+        "route-buttons"
+      ],
+      "layout": {
+        "mode": "column",
+        "gapDp": 8
+      }
+    },
+    {
+      "id": "route-label",
+      "kind": "text",
+      "content": "发车路线",
+      "textStyle": {
+        "typography": "caption",
+        "color": "ink"
+      }
+    },
+    {
+      "id": "route-buttons",
+      "kind": "layout",
+      "children": [
+        "left",
+        "center",
+        "right"
+      ],
+      "layout": {
+        "mode": "row",
+        "gapDp": 8
+      }
+    },
+    {
+      "id": "left",
+      "kind": "spatialui",
+      "component": "sui-button",
+      "props": {
+        "size": "regular",
+        "text": "左路",
+        "selected-container-color": "active",
+        "selected-content-color": "ink"
+      },
+      "events": {
+        "click-action": "choose-left"
+      },
+      "bindings": {
+        "selected": "leftSelected"
+      }
+    },
+    {
+      "id": "center",
+      "kind": "spatialui",
+      "component": "sui-button",
+      "props": {
+        "size": "regular",
+        "text": "中路",
+        "selected-container-color": "active",
+        "selected-content-color": "ink"
+      },
+      "events": {
+        "click-action": "choose-center"
+      },
+      "bindings": {
+        "selected": "centerSelected"
+      }
+    },
+    {
+      "id": "right",
+      "kind": "spatialui",
+      "component": "sui-button",
+      "props": {
+        "size": "regular",
+        "text": "右路",
+        "selected-container-color": "active",
+        "selected-content-color": "ink"
+      },
+      "events": {
+        "click-action": "choose-right"
+      },
+      "bindings": {
+        "selected": "rightSelected"
+      }
+    },
+    {
+      "id": "module-group",
+      "kind": "layout",
+      "children": [
+        "module-label",
+        "module-buttons"
+      ],
+      "layout": {
+        "mode": "column",
+        "gapDp": 8
+      }
+    },
+    {
+      "id": "module-label",
+      "kind": "text",
+      "content": "植物模块",
+      "textStyle": {
+        "typography": "caption",
+        "color": "ink"
+      }
+    },
+    {
+      "id": "module-buttons",
+      "kind": "layout",
+      "children": [
+        "seed",
+        "mint",
+        "plant"
+      ],
+      "layout": {
+        "mode": "row",
+        "gapDp": 8
+      }
+    },
+    {
+      "id": "seed",
+      "kind": "spatialui",
+      "component": "sui-button",
+      "props": {
+        "size": "regular",
+        "text": "豆芽舱",
+        "selected-container-color": "active",
+        "selected-content-color": "ink"
+      },
+      "events": {
+        "click-action": "equip-seed"
+      },
+      "bindings": {
+        "selected": "seedSelected"
+      }
+    },
+    {
+      "id": "mint",
+      "kind": "spatialui",
+      "component": "sui-button",
+      "props": {
+        "size": "regular",
+        "text": "薄荷舱",
+        "selected-container-color": "active",
+        "selected-content-color": "ink"
+      },
+      "events": {
+        "click-action": "equip-mint"
+      },
+      "bindings": {
+        "selected": "mintSelected"
+      }
+    },
+    {
+      "id": "plant",
+      "kind": "spatialui",
+      "component": "sui-button",
+      "props": {
+        "size": "regular",
+        "text": "栽藤蔓",
+        "selected-container-color": "active",
+        "selected-content-color": "ink"
+      },
+      "events": {
+        "click-action": "toggle-plant"
+      },
+      "bindings": {
+        "text": "plantLabel",
+        "selected": "plantSelected"
+      }
+    },
+    {
+      "id": "start",
+      "kind": "spatialui",
+      "component": "sui-button",
+      "props": {
+        "size": "max",
+        "text": "开始守卫",
+        "emphasis": "primary",
+        "selected-container-color": "active",
+        "selected-content-color": "ink"
+      },
+      "events": {
+        "click-action": "do-start"
+      },
+      "visibleInStates": [
+        "ready"
+      ]
+    },
+    {
+      "id": "resume",
+      "kind": "spatialui",
+      "component": "sui-button",
+      "props": {
+        "size": "max",
+        "text": "继续守卫",
+        "emphasis": "primary",
+        "selected-container-color": "active",
+        "selected-content-color": "ink"
+      },
+      "events": {
+        "click-action": "do-resume"
+      },
+      "visibleInStates": [
+        "paused"
+      ]
+    },
+    {
+      "id": "replay-win",
+      "kind": "spatialui",
+      "component": "sui-button",
+      "props": {
+        "size": "max",
+        "text": "再玩一次",
+        "emphasis": "primary",
+        "selected-container-color": "active",
+        "selected-content-color": "ink"
+      },
+      "events": {
+        "click-action": "restart-win"
+      },
+      "visibleInStates": [
+        "won"
+      ]
+    },
+    {
+      "id": "replay-loss",
+      "kind": "spatialui",
+      "component": "sui-button",
+      "props": {
+        "size": "max",
+        "text": "再玩一次",
+        "emphasis": "primary",
+        "selected-container-color": "active",
+        "selected-content-color": "ink"
+      },
+      "events": {
+        "click-action": "restart-loss"
+      },
+      "visibleInStates": [
+        "lost"
+      ]
+    },
+    {
+      "id": "retry",
+      "kind": "spatialui",
+      "component": "sui-button",
+      "props": {
+        "size": "max",
+        "text": "重试棋盘",
+        "emphasis": "primary",
+        "selected-container-color": "active",
+        "selected-content-color": "ink"
+      },
+      "events": {
+        "click-action": "do-retry"
+      },
+      "visibleInStates": [
+        "error"
+      ]
+    }
+  ],
+  "responsiveRules": [
+    {
+      "id": "narrow-garden",
+      "surfaceId": "garden",
+      "when": {
+        "maxWidthDp": 790
+      },
+      "overrides": [
+        {
+          "nodeId": "root",
+          "layout": {
+            "mode": "column",
+            "gapDp": 12,
+            "paddingDp": 20
+          }
+        },
+        {
+          "nodeId": "header",
+          "layout": {
+            "mode": "row",
+            "gapDp": 12,
+            "align": "center",
+            "justify": "space-between"
+          }
+        },
+        {
+          "nodeId": "score",
+          "layout": {
+            "mode": "row",
+            "gapDp": 12,
+            "align": "center"
+          }
+        },
+        {
+          "nodeId": "command-area",
+          "layout": {
+            "mode": "row",
+            "gapDp": 16,
+            "align": "start",
+            "justify": "space-between"
+          }
+        }
+      ]
+    }
+  ],
+  "assets": []
+}

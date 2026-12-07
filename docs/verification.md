@@ -7,8 +7,8 @@
 | 设计规格 | PICO JSON Schema、状态引用、空间面板结构检查通过。HTML 内嵌规格与文件一致 |
 | 浏览器试玩 | 检查了默认 1000 px 和最窄 760 px。通过开局、实体发车牌、种植耗水、换道冷却、模块切换、暂停继续、胜负结算、重玩和重试 |
 | Android 构建 | Debug APK 构建成功，包名 `com.spatialgarden.yaya`，版本 `0.1.0`，ARM64，v2 签名通过 |
-| Kotlin 测试 | 9/9 通过，含完整双波次通关、幼苗耗尽、换道限制、减速、耗水、暂停和场景重试 |
-| Android Lint | 0 错误，8 警告。主要为 PICO 目标 API 和架构兼容性、依赖版本及启动主题提示 |
+| Kotlin 测试 | 9/9 通过，含完整三波次通关、幼苗耗尽、换道限制、减速、耗水、暂停和场景重试 |
+| Android Lint | 0 错误；0.1.0 归档时 8 警告，2026-12-07 本轮复跑 9 警告。主要为 PICO 目标 API 和架构兼容性、依赖版本及启动主题提示，均为既有类别 |
 | SpatialUI 检查 | 0 错误，0 警告。架构检查通过 |
 | PICO 模拟器 | 已安装并启动最终 APK。运行日志确认 Volumetric 窗口、三条路线和路牌点击目标就绪。眼手模式用鼠标验证了点立体路牌换道、右路种藤蔓、换薄荷舱、暂停继续和失败结算 |
 
@@ -17,3 +17,11 @@
 PICO CLI 0.6.0 的环境检查报告 Codex 项目插件有两处缺项，PICO 开发知识为 6.1。工程采用工作区已验证的 SDK 6.1.9 和 Gradle 配置构建，通过本机安装的 PICO 模拟器与指定目标 ADB 验证。APK 使用开发测试签名，签名和校验值见 [归档包](../releases/yaya-garden-0.1.0-debug.apk) 和 [SHA-256](../releases/SHA256SUMS)。
 
 真机待验证项包括典型坐姿下的观看距离、裸手点选小路牌的命中率、深度舒适度和首次试玩理解。模拟器鼠标测试用于验证应用操作链路。[PICO 模拟器验收范围](https://developer.picoxr.com/document/pico-cli/emulator-guide/)
+
+## 2026-12-07 优化轮复核
+
+- 规则：波次由 2 波扩为 3 波 17 虫（仅跳跳虫/背壳虫两种）；JVM 单元测试 9/9 通过，通关用例跑满 W3 末波 `Won`、3 株幼苗未漏。
+- 窗口：新增独立 Planar「苗圃手册」支持窗口，静态只读展示规则说明、植物模块与虫种图鉴，不接主窗 ViewModel、不起第二游戏时钟；主窗头部「手册」按钮经空间导航打开或关闭该窗口，主棋盘 Volumetric 窗口保持不变。
+- 素材：详情图 3 张与 landscape 均为 2560×1440。本轮在线设备为普通 gphone AVD 与 Android 手机，无 PICO 空间运行时，无法截取原生空间合成帧；详情帧由 headless Chrome 对自包含网页预览 `design/preview.html` 的 2D canvas 等距投影重新光栅化（2x DPR 后等比缩至 2560×1440），**属 2D 网页预览投影，非真机或原生空间渲染帧**。临时 seeded 网页副本与平衡模拟脚本仅存于工作区 `_optimize/`，未入库。
+- 构建：`./gradlew :app:assembleDebug :app:testDebugUnitTest` 通过；APK 沿用 Debug 测试签名，未新增 release keystore 或签名配置。
+- 开源：仓库根补 `LICENSE.txt`（Apache-2.0，Copyright 2026 wangyangke），README 增加许可说明。

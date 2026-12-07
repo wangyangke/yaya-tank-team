@@ -62,9 +62,9 @@ class GardenRulesUseCaseTest {
     }
 
     @Test
-    fun changingLanesWinsBothWavesWithAllSprouts() {
+    fun changingLanesWinsAllWavesWithAllSprouts() {
         var round = starting
-        repeat(500) {
+        repeat(600) {
             val nearest = round.bugs.maxByOrNull { it.progress }
             if (nearest != null && round.time >= round.switchReadyAt) {
                 round = engine.chooseLane(round, nearest.lane)
@@ -72,7 +72,7 @@ class GardenRulesUseCaseTest {
             round = engine.advance(round)
         }
         assertEquals(RoundPhase.Won, round.phase)
-        assertEquals(1, round.wave)
+        assertEquals(rules.waves.lastIndex, round.wave)
         assertEquals(rules.startingSprouts, round.sprouts)
     }
 

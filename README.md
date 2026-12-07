@@ -10,7 +10,7 @@
 
 ## 构建
 
-Java 21、Android SDK 36、Gradle 8.13、AGP 8.10.0、Kotlin 2.0.21、PICO Spatial SDK 6.1.9。运行目标为 PICO OS 6，APK 采用 ARM64。用 Android Studio 打开本目录，或在配置 Android SDK 后执行。
+Java 17 编译目标、Android SDK 36、Gradle 8.13、AGP 8.13.2、Kotlin 2.0.21、PICO Spatial SDK 6.1.9。运行目标为 PICO OS 6，APK 采用 ARM64。用 Android Studio 打开本目录，或在配置 Android SDK 后执行。
 
 ```sh
 ./gradlew :app:assembleDebug :app:testDebugUnitTest :app:lintDebug
@@ -19,3 +19,11 @@ Java 21、Android SDK 36、Gradle 8.13、AGP 8.10.0、Kotlin 2.0.21、PICO Spati
 `design/design-spec.json` 管理规则、关卡、文案、颜色和 UI 状态。修改设计规格后运行 `python3 tools/build_preview.py`，刷新自包含 HTML、应用的离线规则配置和颜色定义。生成器默认读取父目录 PICO Spatial App Designer 技能中的 SpatialUI Web bundle，也可以用 `--bundle` 指定本地 bundle。
 
 `GardenRulesUseCase` 负责固定步长规则。ViewModel 管理回合与场景生命周期，Compose 负责控件和状态，`GardenScene` 管理苗圃模型、碰撞体和显示同步。路牌与快捷键都发出同一条车道事件。
+
+## 窗口结构
+
+主窗口是承载三维苗圃棋盘的 Volumetric 窗口；右侧另有一个独立的 Planar「苗圃手册」支持窗口，静态展示规则说明、植物模块与虫种图鉴，不参与对局计时。主窗口头部的「手册」按钮经空间导航打开或关闭该支持窗口。
+
+## 开源许可
+
+本项目依据 Apache License 2.0 开源，版权所有 © 2026 wangyangke。完整许可文本见 [LICENSE.txt](LICENSE.txt)。PICO Spatial SDK 及其依赖归其各自许可条款所有。

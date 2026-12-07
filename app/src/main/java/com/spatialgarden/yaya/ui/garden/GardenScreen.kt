@@ -20,6 +20,9 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.pico.spatial.ui.platform.LocalSpatialContainerStateManager
+import com.pico.spatial.ui.platform.containers.LocalSpatialNavigator
+import com.spatialgarden.yaya.HELP_WINDOW
+import com.spatialgarden.yaya.WINDOW_TAG
 import com.spatialgarden.yaya.domain.model.GardenConfig
 import com.spatialgarden.yaya.domain.model.RoundPhase
 import com.spatialgarden.yaya.ui.garden.components.GardenCommands
@@ -42,7 +45,11 @@ fun GardenScreen(modifier: Modifier = Modifier) {
         }
     }
 
-    GardenContent(state, viewModel.config, viewModel::onEvent, modifier)
+    val navigator = LocalSpatialNavigator.current
+    GardenContent(
+        state, viewModel.config, viewModel::onEvent, modifier,
+        onOpenHelp = { navigator.openWindowContainer(HELP_WINDOW, WINDOW_TAG) },
+    )
 }
 
 @Composable
@@ -51,12 +58,17 @@ internal fun GardenContent(
     config: GardenConfig,
     onEvent: (GardenEvent) -> Unit,
     modifier: Modifier = Modifier,
+    onOpenHelp: () -> Unit,
 ) {
     Column(
         modifier.fillMaxSize().padding(32.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        GardenHeader(state, config) { onEvent(GardenEvent.Pause) }
+        GardenHeader(
+            state, config,
+            onPause = { onEvent(GardenEvent.Pause) },
+            onOpenHelp = onOpenHelp,
+        )
         key(state.sceneAttempt) {
             GardenVolume(
                 config = config,

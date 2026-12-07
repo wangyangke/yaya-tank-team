@@ -1,21 +1,22 @@
 app:
+  id: "7713533772599394331"
   name: "芽芽坦克队"
   slogan: "立体棋盘园艺塔防，点选换道、切换舱位、藤蔓布防"
-  description: "【PICO Space Program 参赛作品】《芽芽坦克队》是一局可离线游玩的原生空间棋盘塔防。玩家点选立体发车牌指挥园艺小坦克换道，在豆芽舱（快速驱赶普通虫）与薄荷舱（减速硬壳虫）之间切换，用有限水滴栽种藤蔓争取换道时间。两条波次包含跳跳虫与背壳虫，守住通往小温室的三条路；两波后仍保有幼苗即通关，幼苗耗尽则本局结束。支持手动与后台自动暂停、结果重玩，棋盘加载异常提供重试反馈。"
-  tags: ["策略解谜"]
+  description: "【PICO Space Program 参赛作品】《芽芽坦克队》是一局可离线游玩的原生空间棋盘塔防。玩家点选立体发车牌指挥园艺小坦克换道，在豆芽舱（快速驱赶普通虫）与薄荷舱（减速硬壳虫）之间切换，用有限水滴栽种藤蔓争取换道时间。三波敌虫包含跳跳虫与背壳虫，守住通往小温室的三条路；三波后仍保有幼苗即通关，幼苗耗尽则本局结束。右侧独立苗圃手册窗口提供规则与虫种图鉴。支持手动与后台自动暂停、结果重玩，棋盘加载异常提供重试反馈。"
+  tags: [ "策略解谜" ]
   category: game
   icon: vibelab-assets/icon.png
   landscape: vibelab-assets/landscape.png
-  detail_images: [vibelab-assets/detail-1.png]
+  detail_images: [ vibelab-assets/detail-1.png, vibelab-assets/detail-2.png, vibelab-assets/detail-3.png ]
   videos: []
 version:
-  name: "0.1.0"
-  notes: "芽芽坦克队 0.1.0：三路线棋盘塔防，换道、双舱切换、藤蔓布防与两波敌虫，支持暂停与重玩。"
+  name: "0.2.0"
+  notes: "0.2.0：新增独立「苗圃手册」Planar 支持窗口，静态展示规则说明、植物模块与虫种图鉴；波次由两波扩为三波 17 虫（跳跳虫/背壳虫，双侧施压）；补 Apache-2.0 LICENSE（Copyright 2026 wangyangke）；全仓波次与工具链文案对齐；详情图更新为三张 2560×1440 高清帧与独立 landscape。"
 build:
   repo_url: "https://github.com/wangyangke/yaya-tank-team"
   repo_visibility: "public"
   tech_stack: android_spatial
   ai_tool: "Codex CLI"
   ai_model: "gpt-6.2-astra"
-  features: [hand_tracking]
+  features: [ hand_tracking ]
   teammates: []

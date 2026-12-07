@@ -30,7 +30,12 @@ import com.spatialgarden.yaya.ui.garden.GardenUiState
 import com.spatialgarden.yaya.ui.garden.SceneStatus
 
 @Composable
-internal fun GardenHeader(state: GardenUiState, config: GardenConfig, onPause: () -> Unit) {
+internal fun GardenHeader(
+    state: GardenUiState,
+    config: GardenConfig,
+    onPause: () -> Unit,
+    onOpenHelp: () -> Unit,
+) {
     val copy = config.copy
     val round = state.round
     val ink = config.uiColor("ink")
@@ -44,6 +49,7 @@ internal fun GardenHeader(state: GardenUiState, config: GardenConfig, onPause: (
         GardenStat(copy.label("wave"), round.wave + 1, config.rules.waves.size, ink)
         GardenStat(copy.label("sprouts"), round.sprouts, config.rules.startingSprouts, ink)
         GardenStat(copy.label("water"), round.water, config.rules.waterCap, ink)
+        GardenButton("手册", config, onClick = onOpenHelp)
         if (state.scene == SceneStatus.Ready && round.phase == RoundPhase.Defending) {
             GardenButton(copy.label("pause"), config, onClick = onPause)
         }

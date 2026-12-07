@@ -30,8 +30,21 @@ internal fun sampleRules(): GardenRules = GardenRules(
     modules = mapOf(PlantModule.Seed to ModuleRule(2, 7, 0), PlantModule.Mint to ModuleRule(1, 8, 14)),
     enemies = mapOf(BugKind.Jumper to EnemyRule(4, 15), BugKind.Shell to EnemyRule(8, 11)),
     waves = listOf(
-        listOf(Arrival(12, Lane.Center, BugKind.Jumper), Arrival(31, Lane.Left, BugKind.Jumper), Arrival(53, Lane.Right, BugKind.Jumper)),
-        listOf(Arrival(8, Lane.Left, BugKind.Shell), Arrival(17, Lane.Right, BugKind.Jumper), Arrival(33, Lane.Center, BugKind.Jumper)),
+        listOf(
+            Arrival(12, Lane.Center, BugKind.Jumper), Arrival(31, Lane.Center, BugKind.Jumper),
+            Arrival(53, Lane.Left, BugKind.Jumper), Arrival(78, Lane.Right, BugKind.Jumper),
+        ),
+        listOf(
+            Arrival(8, Lane.Left, BugKind.Shell), Arrival(17, Lane.Right, BugKind.Jumper),
+            Arrival(33, Lane.Center, BugKind.Jumper), Arrival(45, Lane.Right, BugKind.Shell),
+            Arrival(63, Lane.Left, BugKind.Jumper), Arrival(79, Lane.Center, BugKind.Shell),
+        ),
+        listOf(
+            Arrival(10, Lane.Center, BugKind.Shell), Arrival(22, Lane.Left, BugKind.Jumper),
+            Arrival(38, Lane.Right, BugKind.Jumper), Arrival(50, Lane.Right, BugKind.Shell),
+            Arrival(62, Lane.Center, BugKind.Jumper), Arrival(74, Lane.Left, BugKind.Shell),
+            Arrival(88, Lane.Right, BugKind.Jumper),
+        ),
     ),
 )
 

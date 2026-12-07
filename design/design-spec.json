@@ -3,7 +3,7 @@
   "metadata": {
     "projectName": "芽芽坦克队",
     "sourceMode": "intent_only",
-    "revision": 3
+    "revision": 4
   },
   "experience": {
     "subject": "桌面园艺玩具防守",
@@ -638,6 +638,43 @@
                 79,
                 1,
                 "shell"
+              ]
+            ],
+            [
+              [
+                10,
+                1,
+                "shell"
+              ],
+              [
+                22,
+                0,
+                "jumper"
+              ],
+              [
+                38,
+                2,
+                "jumper"
+              ],
+              [
+                50,
+                2,
+                "shell"
+              ],
+              [
+                62,
+                1,
+                "jumper"
+              ],
+              [
+                74,
+                0,
+                "shell"
+              ],
+              [
+                88,
+                2,
+                "jumper"
               ]
             ]
           ]

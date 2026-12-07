@@ -111,7 +111,7 @@ function gardenPreviewGame(rules, messages, labels) {
       wave: labels.wave + " " + (game.wave + 1) + "/" + rules.waves.length,
       sprouts: labels.sprouts + " " + game.sprouts + "/" + rules.startingSprouts,
       water: labels.water + " " + game.water + "/" + rules.waterCap,
-      notice: phase === "running" ? interpolate(game.notice, game.values) : interpolate(phase, { sprouts: game.sprouts }),
+      notice: phase === "running" ? interpolate(game.notice, game.values) : interpolate(phase, { sprouts: game.sprouts, waves: rules.waves.length, wave: game.wave + 1 }),
       leftSelected: game.lane === 0 && !game.planting, centerSelected: game.lane === 1 && !game.planting,
       rightSelected: game.lane === 2 && !game.planting, seedSelected: game.module === "seed" && !game.planting,
       mintSelected: game.module === "mint" && !game.planting, plantSelected: game.planting,

@@ -158,7 +158,8 @@ private fun notice(state: GardenUiState, config: GardenConfig): String {
             RoundPhase.Defending -> round.notice.key
         }
     }
-    return copy.message(key, "sprouts" to round.sprouts, "module" to copy.label(round.module.key),
+    return copy.message(key, "sprouts" to round.sprouts, "waves" to config.rules.waves.size,
+        "wave" to round.wave + 1, "module" to copy.label(round.module.key),
         "lane" to (round.noticeLane?.let { copy.label(it.key) } ?: ""))
 }
 

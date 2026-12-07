@@ -64,7 +64,7 @@ class GardenRulesUseCaseTest {
     @Test
     fun changingLanesWinsAllWavesWithAllSprouts() {
         var round = starting
-        repeat(600) {
+        repeat(900) {
             val nearest = round.bugs.maxByOrNull { it.progress }
             if (nearest != null && round.time >= round.switchReadyAt) {
                 round = engine.chooseLane(round, nearest.lane)

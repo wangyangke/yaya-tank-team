@@ -45,6 +45,11 @@ internal fun sampleRules(): GardenRules = GardenRules(
             Arrival(62, Lane.Center, BugKind.Jumper), Arrival(74, Lane.Left, BugKind.Shell),
             Arrival(88, Lane.Right, BugKind.Jumper),
         ),
+        listOf(
+            Arrival(12, Lane.Left, BugKind.Shell), Arrival(24, Lane.Center, BugKind.Jumper),
+            Arrival(36, Lane.Right, BugKind.Shell), Arrival(48, Lane.Center, BugKind.Shell),
+            Arrival(60, Lane.Left, BugKind.Jumper), Arrival(72, Lane.Right, BugKind.Jumper),
+        ),
     ),
 )
 

@@ -50,3 +50,10 @@ PICO CLI 0.6.0 的环境检查报告 Codex 项目插件有两处缺项，PICO �
 - 验证边界（本机未验，不声称已验）：SharedPreferences 在真机 / 模拟器的真实写入、跨进程存活、卸载清理无 Android 运行时，不在 JVM 证据内；JVM 仅覆盖编解码、恢复口径与幂等 fold。
 - 测试：单测 24/24，0 失败 0 错误；覆盖 codec 往返无损、容错矩阵整体回退、重启恢复同 store 一致、幂等写入计数（转换 1 次后续 0 次）、非法存档不抛、恢复后 Won/Lost max 口径一致、空档不回写覆盖。
 - 构建：`./gradlew :app:assembleDebug :app:testDebugUnitTest :app:lintDebug` 通过；Lint 0 错误、9 警告（既有类别，无新增）；未加 release keystore 或签名配置。难度档位本轮留后，未写代码、不留未接线字段。
+
+## 2026-12-08 图标同源修复（0.5.1）
+
+- 背景：云端驳回「安装包图标与后台图标不符」。根因：APK launcher 图标为旧矢量 `drawable/ic_garden`，与后台市场 `vibelab-assets/icon.png` 不同源。
+- 修复：新增可复现脚本 `scripts/make_launcher_icon.py`，以后台 `icon.png` 同源纯缩小（不放大）再生 legacy 全密度（mdpi48/hdpi72/xhdpi96/xxhdpi144/xxxhdpi192）与 adaptive 前后景（108dp 画布 108/162/216/324/432）；背景取四角均值纯色 `(218,214,212)`，前景主体缩至 0.66 安全区居中透明底；`mipmap-anydpi/ic_launcher.xml` 引用前后景并补 monochrome 层。Manifest `android:icon` 改指 `@mipmap/ic_launcher`；旧 `drawable/ic_garden.xml` 全仓仅 Manifest 引用，已删除。
+- 构建核对：`assembleDebug` + `assembleRelease`（无 keystore，unsigned）+ `testDebugUnitTest` 24 项 0 失败 0 错误 + `lintDebug` 0 错误、9 既有警告无新增；aapt2 双包 `package=com.spatialgarden.yaya`、`versionCode=6`、`versionName=0.5.1`；release 资源表 `mipmap/ic_launcher(_background/_foreground)` 在位。
+- 边界：后台 `icon.png` 本身未动（MD5 `7b56d37b…`）；spec→garden.json→preview.html 管线产物未动；冻结数值未变。SP 真机跨进程存活/卸载清理仍为本机未验缺口；详情帧 2D 预览投影与真机头显验收缺口沿用。

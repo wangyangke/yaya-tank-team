@@ -33,3 +33,11 @@ PICO CLI 0.6.0 的环境检查报告 Codex 项目插件有两处缺项，PICO �
 - 结算文案：`won` 补「共守 {waves} 波」、`lost` 补「第 {wave} 波」；`waves = rules.waves.size`、`wave = round.wave + 1`，纯文案级未改 `GardenRound` 结构；spec→生成器→garden.json→preview 三处消息占位符一致，无残留字面 `{waves}`/`{wave}`。
 - 素材：detail-1/2/3 与 landscape 按四波口径同 seeded 链路重驱重截，HUD 标签 `1/4`，均 2560×1440 ≤5MB、四哈希互异，icon 未动；旧 1/3 帧未保留。详情帧仍由 headless Chrome 对自包含网页预览 `design/preview.html` 的 2D canvas 等距投影重新光栅化（2x DPR 后等比缩至 2560×1440），**属 2D 网页预览投影，非真机或原生空间渲染帧**。临时 seeded 副本与构建脚本仅存于工作区 `_optimize/`，未入库。
 - 构建：`./gradlew :app:assembleDebug :app:testDebugUnitTest :app:lintDebug` 通过；APK 沿用 Debug 测试签名，未新增 release keystore 或签名配置；Lint 0 错误、9 警告（既有类别，无新增）。
+
+## 2026-12-08 第三轮优化复核
+
+- 战绩记录：新增纯 Kotlin 内存态 `GardenRecord`（wins / bestSprouts / bestWave，1-based），随 `GardenUiState.record` 流下发，重玩/新局/场景重试不清零；仅在非终态→终态相位转换时更新一次，终态后重复 Tick 不二次累计。`bestSprouts` 取全部已结算局全局最大值（不限通关局，只增不减）；`bestWave` 通关记满波数、失败记当前波次。记录不落盘，进程重启清零属已知缺口。
+- 余虫数：头部 HUD 派生 `remaining = waves[wave].size - arrivalIndex + bugs.size`（未出 + 场上），仅 Defending/Paused 显示；只读派生，不改出虫时序与规则。
+- 引导文案：`ready` 提示补一句操作顺序与手册入口，纯 spec 文案，无新状态。
+- 测试：单测 15/15，0 失败 0 错误；覆盖 Won 累计与最佳更新、Lost 推进 bestWave 且 bestSprouts 全局 max、wins 不变、重玩保留记录、终态重复推进不重复计数、余虫出虫前/场上/清场三态。
+- 构建：`./gradlew :app:assembleDebug :app:testDebugUnitTest :app:lintDebug` 通过；Lint 0 错误、9 警告（既有类别，无新增）；未加 release keystore 或签名配置。

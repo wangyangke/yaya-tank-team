@@ -10,8 +10,8 @@ app:
   detail_images: [ vibelab-assets/detail-1.png, vibelab-assets/detail-2.png, vibelab-assets/detail-3.png ]
   videos: []
 version:
-  name: "0.3.0"
-  notes: "0.3.0：结算提示补一句式战绩（守住共几波、失败坚持到第几波）；波次由三波扩为四波 23 虫（跳跳虫/背壳虫，波次分布 [4,6,7,6]），水滴/双舱/虫种基础数值不变；详情图与 landscape 按四波口径同 seeded 链路重截为 1/4。0.2.0：新增独立「苗圃手册」Planar 支持窗口，静态展示规则说明、植物模块与虫种图鉴；波次由两波扩为三波 17 虫（跳跳虫/背壳虫，双侧施压）；补 Apache-2.0 LICENSE（Copyright 2026 wangyangke）；全仓波次与工具链文案对齐；详情图更新为三张 2560×1440 高清帧与独立 landscape。"
+  name: "0.4.0"
+  notes: "0.4.0：新增跨局战绩记录（通关次数/最佳留存苗数/最远波次，进程内存态不落盘），结算区展示历史最佳；头部 HUD 补本波余虫数；ready 引导文案补操作顺序与手册入口。0.3.0：结算提示补一句式战绩（守住共几波、失败坚持到第几波）；波次由三波扩为四波 23 虫（跳跳虫/背壳虫，波次分布 [4,6,7,6]），水滴/双舱/虫种基础数值不变；详情图与 landscape 按四波口径同 seeded 链路重截为 1/4。0.2.0：新增独立「苗圃手册」Planar 支持窗口，静态展示规则说明、植物模块与虫种图鉴；波次由两波扩为三波 17 虫（跳跳虫/背壳虫，双侧施压）；补 Apache-2.0 LICENSE（Copyright 2026 wangyangke）；全仓波次与工具链文案对齐；详情图更新为三张 2560×1440 高清帧与独立 landscape。"
 build:
   repo_url: "https://github.com/wangyangke/yaya-tank-team"
   repo_visibility: "public"

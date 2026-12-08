@@ -25,6 +25,7 @@ import com.spatialgarden.yaya.domain.model.GardenRound
 import com.spatialgarden.yaya.domain.model.Lane
 import com.spatialgarden.yaya.domain.model.PlantModule
 import com.spatialgarden.yaya.domain.model.RoundPhase
+import com.spatialgarden.yaya.domain.model.isTerminal
 import com.spatialgarden.yaya.ui.garden.GardenEvent
 import com.spatialgarden.yaya.ui.garden.GardenUiState
 import com.spatialgarden.yaya.ui.garden.SceneStatus
@@ -49,6 +50,9 @@ internal fun GardenHeader(
         GardenStat(copy.label("wave"), round.wave + 1, config.rules.waves.size, ink)
         GardenStat(copy.label("sprouts"), round.sprouts, config.rules.startingSprouts, ink)
         GardenStat(copy.label("water"), round.water, config.rules.waterCap, ink)
+        if (round.phase == RoundPhase.Defending || round.phase == RoundPhase.Paused) {
+            GardenCountStat(copy.label("remaining"), remaining(round, config), ink)
+        }
         GardenButton("手册", config, onClick = onOpenHelp)
         if (state.scene == SceneStatus.Ready && round.phase == RoundPhase.Defending) {
             GardenButton(copy.label("pause"), config, onClick = onPause)
@@ -60,6 +64,14 @@ internal fun GardenHeader(
 private fun GardenStat(label: String, current: Int, total: Int, ink: Color) {
     Text("$label $current/$total", color = ink, style = PicoTheme.typography.titleMedium)
 }
+
+@Composable
+private fun GardenCountStat(label: String, count: Int, ink: Color) {
+    Text("$label $count", color = ink, style = PicoTheme.typography.titleMedium)
+}
+
+private fun remaining(round: GardenRound, config: GardenConfig): Int =
+    config.rules.waves[round.wave].size - round.arrivalIndex + round.bugs.size
 
 @Composable
 internal fun GardenCommands(state: GardenUiState, config: GardenConfig, onEvent: (GardenEvent) -> Unit) {
@@ -75,6 +87,18 @@ internal fun GardenCommands(state: GardenUiState, config: GardenConfig, onEvent:
             style = PicoTheme.typography.titleLarge, textAlign = TextAlign.Center,
             modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
         )
+        if (state.scene == SceneStatus.Ready && round.phase.isTerminal && !state.record.isEmpty) {
+            Text(
+                copy.message(
+                    "recordBest",
+                    "wins" to state.record.wins,
+                    "bestSprouts" to state.record.bestSprouts,
+                    "bestWave" to state.record.bestWave,
+                ),
+                color = config.uiColor("divider"),
+                style = PicoTheme.typography.titleMedium, textAlign = TextAlign.Center,
+            )
+        }
         when (state.scene) {
             SceneStatus.Loading -> Unit
             SceneStatus.Failed -> GardenButton(copy.label("retry"), config, large = true) { onEvent(GardenEvent.RetryScene) }

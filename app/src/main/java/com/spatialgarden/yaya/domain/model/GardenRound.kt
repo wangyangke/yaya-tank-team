@@ -2,6 +2,32 @@ package com.spatialgarden.yaya.domain.model
 
 enum class RoundPhase { Ready, Defending, Paused, Won, Lost }
 
+val RoundPhase.isTerminal: Boolean
+    get() = this == RoundPhase.Won || this == RoundPhase.Lost
+
+/**
+ * 跨局战绩记录，纯内存态随 ViewModel 存活，不落盘。
+ * bestSprouts 取全部已结算局的全局最大值（不限通关局），只增不减；bestWave 为 1-based 最远波次。
+ */
+data class GardenRecord(
+    val wins: Int = 0,
+    val bestSprouts: Int = 0,
+    val bestWave: Int = 0,
+) {
+    val isEmpty: Boolean get() = wins == 0 && bestSprouts == 0 && bestWave == 0
+
+    fun onWon(sprouts: Int, waves: Int): GardenRecord = copy(
+        wins = wins + 1,
+        bestSprouts = maxOf(bestSprouts, sprouts),
+        bestWave = waves,
+    )
+
+    fun onLost(sprouts: Int, wave: Int): GardenRecord = copy(
+        bestWave = maxOf(bestWave, wave),
+        bestSprouts = maxOf(bestSprouts, sprouts),
+    )
+}
+
 enum class GardenNotice(val key: String) {
     Instructions("running"), ChooseLane("chooseLane"), LowWater("lowWater"),
     VineExists("vineExists"), Planted("planted"), Switching("switching"),

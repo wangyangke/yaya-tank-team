@@ -6,6 +6,7 @@ import com.spatialgarden.yaya.domain.usecase.GardenRulesUseCase
 import com.spatialgarden.yaya.sampleConfig
 import com.spatialgarden.yaya.sampleRules
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class GardenViewModelTest {
@@ -65,6 +66,38 @@ class GardenViewModelTest {
         assertEquals(0, current.round.time)
         assertEquals(rules.startingSprouts, current.round.sprouts)
         assertEquals(Lane.Center, current.round.lane)
+    }
+
+    @Test
+    fun winningRoundRecordsWinAndBestSprouts() {
+        startRound()
+        repeat(900) {
+            val nearest = current.round.bugs.maxByOrNull { it.progress }
+            if (nearest != null && current.round.time >= current.round.switchReadyAt) {
+                viewModel.onEvent(GardenEvent.ChooseLane(nearest.lane))
+            }
+            viewModel.onEvent(GardenEvent.Tick)
+        }
+        assertEquals(RoundPhase.Won, current.round.phase)
+        assertEquals(1, current.record.wins)
+        assertEquals(rules.startingSprouts, current.record.bestSprouts)
+        assertEquals(rules.waves.size, current.record.bestWave)
+    }
+
+    @Test
+    fun replayKeepsRecordAndTerminalTicksDoNotDoubleCount() {
+        startRound()
+        repeat(500) { viewModel.onEvent(GardenEvent.Tick) }
+        assertEquals(RoundPhase.Lost, current.round.phase)
+        val afterLost = current.record
+        assertTrue(afterLost.bestWave >= 1)
+
+        repeat(50) { viewModel.onEvent(GardenEvent.Tick) }
+        assertEquals(afterLost, current.record)
+
+        viewModel.onEvent(GardenEvent.Start)
+        assertEquals(RoundPhase.Defending, current.round.phase)
+        assertEquals(afterLost, current.record)
     }
 
     private fun startRound() {

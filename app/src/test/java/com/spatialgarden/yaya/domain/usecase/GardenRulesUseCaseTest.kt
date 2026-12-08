@@ -77,6 +77,18 @@ class GardenRulesUseCaseTest {
     }
 
     @Test
+    fun remainingCountsUnspawnedAndOnBoardBugs() {
+        val fresh = starting
+        assertEquals(rules.waves[0].size, engine.remaining(fresh))
+
+        val advanced = advance(fresh, 12)
+        assertTrue(engine.remaining(advanced) in 1..rules.waves[0].size)
+
+        val cleared = fresh.copy(arrivalIndex = rules.waves[0].size, bugs = emptyList())
+        assertEquals(0, engine.remaining(cleared))
+    }
+
+    @Test
     fun ignoringSideLanesLosesAndThenStopsTime() {
         val done = advance(starting, 500)
         assertEquals(RoundPhase.Lost, done.phase)

@@ -13,6 +13,10 @@ class GardenRulesUseCase(private val rules: GardenRules) {
     fun newRound(phase: RoundPhase = RoundPhase.Ready): GardenRound =
         GardenRound(phase, rules.startingSprouts, rules.startingWater)
 
+    /** 当前波剩余虫数：未出 + 场上，只读派生。 */
+    fun remaining(round: GardenRound): Int =
+        rules.waves[round.wave].size - round.arrivalIndex + round.bugs.size
+
     fun chooseLane(round: GardenRound, lane: Lane): GardenRound {
         if (round.phase != RoundPhase.Defending) return round
         if (round.planting) return plantVine(round, lane)

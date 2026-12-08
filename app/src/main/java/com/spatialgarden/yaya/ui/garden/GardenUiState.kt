@@ -1,5 +1,6 @@
 package com.spatialgarden.yaya.ui.garden
 
+import com.spatialgarden.yaya.domain.model.GardenRecord
 import com.spatialgarden.yaya.domain.model.GardenRound
 import com.spatialgarden.yaya.domain.model.Lane
 import com.spatialgarden.yaya.domain.model.PlantModule
@@ -8,6 +9,7 @@ enum class SceneStatus { Loading, Ready, Failed }
 
 data class GardenUiState(
     val round: GardenRound,
+    val record: GardenRecord = GardenRecord(),
     val scene: SceneStatus = SceneStatus.Loading,
     val sceneAttempt: Int = 0,
 )

@@ -1,7 +1,9 @@
 package com.spatialgarden.yaya.ui.garden
 
+import com.spatialgarden.yaya.domain.model.GardenRecord
 import com.spatialgarden.yaya.domain.model.Lane
 import com.spatialgarden.yaya.domain.model.RoundPhase
+import com.spatialgarden.yaya.domain.port.FakeRecordStore
 import com.spatialgarden.yaya.domain.usecase.GardenRulesUseCase
 import com.spatialgarden.yaya.sampleConfig
 import com.spatialgarden.yaya.sampleRules
@@ -13,6 +15,9 @@ class GardenViewModelTest {
     private val rules = sampleRules()
     private val viewModel = GardenViewModel(sampleConfig(rules), GardenRulesUseCase(rules))
     private val current get() = viewModel.state.value
+
+    private fun viewModelWith(store: FakeRecordStore) =
+        GardenViewModel(sampleConfig(rules), GardenRulesUseCase(rules), store)
 
     @Test
     fun startWaitsForScene() {
@@ -98,6 +103,77 @@ class GardenViewModelTest {
         viewModel.onEvent(GardenEvent.Start)
         assertEquals(RoundPhase.Defending, current.round.phase)
         assertEquals(afterLost, current.record)
+    }
+
+    @Test
+    fun restartRecoversRecordFromSameStore() {
+        val store = FakeRecordStore(GardenRecord(2, 2, 3))
+        val first = viewModelWith(store)
+        assertEquals(GardenRecord(2, 2, 3), first.state.value.record)
+
+        val second = viewModelWith(store)
+        assertEquals(GardenRecord(2, 2, 3), second.state.value.record)
+    }
+
+    @Test
+    fun settlementWritesOnceAndTerminalEventsDoNotRewrite() {
+        val store = FakeRecordStore()
+        val vm = viewModelWith(store)
+        vm.onEvent(GardenEvent.SceneLoaded(0))
+        vm.onEvent(GardenEvent.Start)
+        repeat(500) { vm.onEvent(GardenEvent.Tick) }
+        assertEquals(RoundPhase.Lost, vm.state.value.round.phase)
+        assertEquals(1, store.writes)
+
+        repeat(50) { vm.onEvent(GardenEvent.Tick) }
+        vm.onEvent(GardenEvent.Pause)
+        vm.onEvent(GardenEvent.Resume)
+        vm.onEvent(GardenEvent.Start)
+        assertEquals(1, store.writes)
+    }
+
+    @Test
+    fun restoredRecordWonAccumulatesAndTakesMaxWithoutRollback() {
+        val store = FakeRecordStore(GardenRecord(1, 2, 2))
+        val vm = viewModelWith(store)
+        vm.onEvent(GardenEvent.SceneLoaded(0))
+        vm.onEvent(GardenEvent.Start)
+        repeat(900) {
+            val nearest = vm.state.value.round.bugs.maxByOrNull { it.progress }
+            if (nearest != null && vm.state.value.round.time >= vm.state.value.round.switchReadyAt) {
+                vm.onEvent(GardenEvent.ChooseLane(nearest.lane))
+            }
+            vm.onEvent(GardenEvent.Tick)
+        }
+        assertEquals(RoundPhase.Won, vm.state.value.round.phase)
+        val record = vm.state.value.record
+        assertEquals(2, record.wins)
+        assertEquals(rules.startingSprouts, record.bestSprouts)
+        assertEquals(rules.waves.size, record.bestWave)
+    }
+
+    @Test
+    fun restoredRecordLostKeepsWinsAndTakesMaxWaveAndSprouts() {
+        val store = FakeRecordStore(GardenRecord(1, 2, 2))
+        val vm = viewModelWith(store)
+        vm.onEvent(GardenEvent.SceneLoaded(0))
+        vm.onEvent(GardenEvent.Start)
+        repeat(500) { vm.onEvent(GardenEvent.Tick) }
+        assertEquals(RoundPhase.Lost, vm.state.value.round.phase)
+        val record = vm.state.value.record
+        assertEquals(1, record.wins)
+        assertTrue(record.bestWave >= 2)
+        assertTrue(record.bestSprouts >= 2)
+    }
+
+    @Test
+    fun emptyStoreDoesNotOverwriteOnStartup() {
+        val store = FakeRecordStore()
+        val vm = viewModelWith(store)
+        vm.onEvent(GardenEvent.SceneLoaded(0))
+        vm.onEvent(GardenEvent.Start)
+        assertEquals(0, store.writes)
+        assertEquals(GardenRecord(), vm.state.value.record)
     }
 
     private fun startRound() {

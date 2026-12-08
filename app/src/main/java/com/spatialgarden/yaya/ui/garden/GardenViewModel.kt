@@ -2,21 +2,30 @@ package com.spatialgarden.yaya.ui.garden
 
 import androidx.lifecycle.ViewModel
 import com.spatialgarden.yaya.domain.model.GardenConfig
+import com.spatialgarden.yaya.domain.model.GardenRecord
 import com.spatialgarden.yaya.domain.model.RoundPhase
 import com.spatialgarden.yaya.domain.model.isTerminal
+import com.spatialgarden.yaya.domain.port.RecordStore
 import com.spatialgarden.yaya.domain.usecase.GardenRulesUseCase
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 
-class GardenViewModel(val config: GardenConfig, private val rules: GardenRulesUseCase) : ViewModel() {
-    private val _state = MutableStateFlow(GardenUiState(rules.newRound()))
+class GardenViewModel(
+    val config: GardenConfig,
+    private val rules: GardenRulesUseCase,
+    private val recordStore: RecordStore? = null,
+) : ViewModel() {
+    private val _state = MutableStateFlow(
+        GardenUiState(rules.newRound(), record = recordStore?.load() ?: GardenRecord()),
+    )
     val state: StateFlow<GardenUiState> = _state.asStateFlow()
 
     fun onEvent(event: GardenEvent) {
         _state.update { state ->
             val oldPhase = state.round.phase
+            val oldRecord = state.record
             val next = when (event) {
                 GardenEvent.Start -> if (state.scene == SceneStatus.Ready && state.round.phase in restartable) {
                     state.copy(round = rules.newRound(RoundPhase.Defending))
@@ -46,13 +55,15 @@ class GardenViewModel(val config: GardenConfig, private val rules: GardenRulesUs
             }
             // 仅在非终态 → 终态的相位转换时落记录；终态后重复 Tick 不二次累计。
             val record = when {
-                oldPhase.isTerminal -> state.record
+                oldPhase.isTerminal -> oldRecord
                 next.round.phase == RoundPhase.Won ->
-                    state.record.onWon(next.round.sprouts, config.rules.waves.size)
+                    oldRecord.onWon(next.round.sprouts, config.rules.waves.size)
                 next.round.phase == RoundPhase.Lost ->
-                    state.record.onLost(next.round.sprouts, next.round.wave + 1)
-                else -> state.record
+                    oldRecord.onLost(next.round.sprouts, next.round.wave + 1)
+                else -> oldRecord
             }
+            // 仅结算转换且 record 变更后写一次；空档启动不回写覆盖已有存档。
+            if (record != oldRecord) recordStore?.save(record)
             next.copy(record = record)
         }
     }

@@ -41,3 +41,12 @@ PICO CLI 0.6.0 的环境检查报告 Codex 项目插件有两处缺项，PICO �
 - 引导文案：`ready` 提示补一句操作顺序与手册入口，纯 spec 文案，无新状态。
 - 测试：单测 15/15，0 失败 0 错误；覆盖 Won 累计与最佳更新、Lost 推进 bestWave 且 bestSprouts 全局 max、wins 不变、重玩保留记录、终态重复推进不重复计数、余虫出虫前/场上/清场三态。
 - 构建：`./gradlew :app:assembleDebug :app:testDebugUnitTest :app:lintDebug` 通过；Lint 0 错误、9 警告（既有类别，无新增）；未加 release keystore 或签名配置。
+
+## 2026-12-08 第四轮优化复核
+
+- 战绩落盘：`GardenRecord` 由纯内存态改为跨重启持久化。领域端口 `RecordStore{load/save}` 与纯 Kotlin `GardenRecordCodec`（`v=1` 信封，无 Android / org.json 依赖，JVM 可验）；平台薄封装 `PrefsRecordStore` 走 SharedPreferences（MODE_PRIVATE，键 `garden_record`），零新依赖，不引入 DataStore / Room / 序列化库。store 经 factory 注入 ViewModel，ViewModel/UI 不直接取 Context。
+- 迁移与容错：版本未知 / 字段缺失 / 非数字 / 负值 / 乱码 / 旧格式整体回退默认 `GardenRecord()`，不做逐字段钳制；未知多余键忽略；首版无跨版本字段迁移。空档启动不回写、不覆盖已有存档。
+- 幂等写入：仅非终态→终态结算转换 fold 成功且 record 变更后写一次；终态后重复 Tick、Pause/Resume、Start 重玩不写。恢复记录上继续 fold，bestSprouts/bestWave 跨重启不回退、wins 只增不减。
+- 验证边界（本机未验，不声称已验）：SharedPreferences 在真机 / 模拟器的真实写入、跨进程存活、卸载清理无 Android 运行时，不在 JVM 证据内；JVM 仅覆盖编解码、恢复口径与幂等 fold。
+- 测试：单测 24/24，0 失败 0 错误；覆盖 codec 往返无损、容错矩阵整体回退、重启恢复同 store 一致、幂等写入计数（转换 1 次后续 0 次）、非法存档不抛、恢复后 Won/Lost max 口径一致、空档不回写覆盖。
+- 构建：`./gradlew :app:assembleDebug :app:testDebugUnitTest :app:lintDebug` 通过；Lint 0 错误、9 警告（既有类别，无新增）；未加 release keystore 或签名配置。难度档位本轮留后，未写代码、不留未接线字段。

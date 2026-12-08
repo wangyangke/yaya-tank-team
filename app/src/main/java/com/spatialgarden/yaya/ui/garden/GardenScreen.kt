@@ -32,8 +32,8 @@ import kotlinx.coroutines.delay
 
 @Composable
 fun GardenScreen(modifier: Modifier = Modifier) {
-    val assets = LocalContext.current.assets
-    val factory = remember(assets) { GardenViewModelFactory(assets) }
+    val context = LocalContext.current
+    val factory = remember(context) { GardenViewModelFactory(context) }
     val viewModel: GardenViewModel = viewModel(factory = factory)
     val state by viewModel.state.collectAsStateWithLifecycle()
     val active = state.scene == SceneStatus.Ready && state.round.phase == RoundPhase.Defending
